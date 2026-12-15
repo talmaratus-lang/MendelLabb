@@ -1,0 +1,1222 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MendelLab | Laboratorium Virtual Genetika</title>
+
+<style>
+:root {
+  --green: #183f32;
+  --green2: #285b48;
+  --sage: #a8bca5;
+  --light: #edf1e8;
+  --cream: #f8f6ed;
+  --white: #ffffff;
+  --text: #26372e;
+  --muted: #718075;
+  --border: #dce4d8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: .5px;
+}
+
+.logo span {
+  color: #b9d0b6;
+}
+
+header small {
+  color: #d7e3d6;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+  width: 250px;
+  background: #e9eee5;
+  padding: 25px 16px;
+  flex-shrink: 0;
+}
+
+.sidebar p {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: bold;
+  margin: 18px 10px 7px;
+  letter-spacing: 1px;
+}
+
+.nav-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  margin: 4px 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--green);
+  color: white;
+}
+
+main {
+  flex: 1;
+  padding: 35px 5%;
+  max-width: 1200px;
+  margin: auto;
+  width: 100%;
+}
+
+.page {
+  display: none;
+  animation: fade .25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tag {
+  display: inline-block;
+  background: #e2eadf;
+  color: var(--green);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(27px, 4vw, 39px);
+  color: var(--green);
+  line-height: 1.25;
+  margin-bottom: 15px;
+}
+
+h2 {
+  color: var(--green);
+  font-size: 23px;
+  margin: 28px 0 12px;
+}
+
+h3 {
+  color: var(--green2);
+  margin: 15px 0 7px;
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+.hero {
+  background: var(--green);
+  color: white;
+  border-radius: 18px;
+  padding: 40px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  color: white;
+  max-width: 650px;
+}
+
+.hero p {
+  color: #e0e9dd;
+  max-width: 650px;
+}
+
+.hero .tag {
+  background: #355f4c;
+  color: white;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 21px;
+  margin: 16px 0;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.grid .card {
+  margin: 0;
+}
+
+.number {
+  font-size: 25px;
+  color: var(--green2);
+  font-weight: bold;
+}
+
+.note {
+  background: #eaf0e6;
+  border-left: 4px solid var(--green2);
+  padding: 15px 18px;
+  margin: 17px 0;
+  border-radius: 7px;
+}
+
+.warning {
+  background: #f7f0dc;
+  border-left: 4px solid #c5a24d;
+  padding: 15px 18px;
+  margin: 17px 0;
+  border-radius: 7px;
+}
+
+.formula {
+  background: var(--green);
+  color: white;
+  padding: 19px;
+  border-radius: 11px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  background: white;
+  font-size: 14px;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 11px;
+  text-align: center;
+}
+
+th {
+  background: #e7eee4;
+  color: var(--green);
+}
+
+button, select, input {
+  font: inherit;
+}
+
+.action {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 17px;
+  cursor: pointer;
+  margin: 5px 3px 5px 0;
+}
+
+.action:hover {
+  background: var(--green2);
+}
+
+.secondary {
+  background: #e6ece2;
+  color: var(--green);
+}
+
+select, input {
+  padding: 10px;
+  border: 1px solid #bdcbbd;
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+  max-width: 100%;
+  margin: 5px 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.result {
+  background: #edf3e9;
+  border-radius: 10px;
+  padding: 17px;
+  margin-top: 15px;
+  overflow-x: auto;
+}
+
+.quiz-question {
+  padding: 19px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 17px 0;
+}
+
+.option {
+  display: block;
+  background: #f4f6f1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.option:hover {
+  background: #e6eee3;
+}
+
+.option input {
+  margin-right: 8px;
+}
+
+.feedback {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.progress {
+  height: 8px;
+  background: #dfe6dc;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress div {
+  height: 100%;
+  background: var(--green2);
+  width: 0%;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+ul, ol {
+  padding-left: 23px;
+  margin: 10px 0 15px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+@media(max-width: 750px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    padding: 9px;
+    gap: 5px;
+  }
+
+  .sidebar p {
+    display: none;
+  }
+
+  .nav-btn {
+    min-width: max-content;
+    width: auto;
+    font-size: 12px;
+    margin: 0;
+  }
+
+  main {
+    padding: 25px 17px;
+  }
+
+  .hero {
+    padding: 25px;
+  }
+
+  header {
+    padding: 15px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Mendel<span>Lab.</span></div>
+  <small>Laboratorium Virtual Genetika</small>
+</header>
+
+<div class="layout">
+
+<nav class="sidebar">
+  <p>MENU UTAMA</p>
+  <button class="nav-btn active" onclick="showPage('home',this)">⌂ Beranda</button>
+  <button class="nav-btn" onclick="showPage('dasar',this)">01. Dasar Genetika</button>
+  <button class="nav-btn" onclick="showPage('mendel1',this)">02. Hukum Mendel I</button>
+  <button class="nav-btn" onclick="showPage('mendel2',this)">03. Hukum Mendel II</button>
+  <button class="nav-btn" onclick="showPage('simulasi',this)">04. Laboratorium</button>
+  <button class="nav-btn" onclick="showPage('kuis',this)">05. Kuis Evaluasi</button>
+</nav>
+
+<main>
+
+<!-- BERANDA -->
+<section id="home" class="page active">
+  <div class="hero">
+    <span class="tag">MEDIA PEMBELAJARAN IPA</span>
+    <h1>Memahami Rahasia Pewarisan Sifat melalui Hukum Mendel</h1>
+    <p>
+      Selamat datang di MendelLab. Pelajari bagaimana sifat
+      diturunkan dari induk kepada keturunannya melalui konsep
+      genetika, persilangan, dan simulasi interaktif.
+    </p>
+    <button class="action" onclick="showPage('dasar')">
+      Mulai Belajar →
+    </button>
+  </div>
+
+  <h2>Petunjuk Penggunaan</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Pelajari Materi</h3>
+      <p>Baca materi dasar genetika, Hukum Mendel I, dan Hukum Mendel II secara berurutan.</p>
+    </div>
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Eksplorasi Simulasi</h3>
+      <p>Gunakan laboratorium untuk mencoba persilangan monohibrid dan dihibrid.</p>
+    </div>
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Uji Pemahaman</h3>
+      <p>Kerjakan 15 soal kuis untuk mengetahui pemahamanmu tentang Hukum Mendel.</p>
+    </div>
+  </div>
+
+  <h2>Tujuan Pembelajaran</h2>
+  <div class="card">
+    Setelah mengikuti pembelajaran, peserta didik diharapkan mampu:
+    <ol>
+      <li>Menjelaskan konsep dasar pewarisan sifat dan istilah genetika.</li>
+      <li>Menjelaskan prinsip Hukum Mendel I melalui persilangan monohibrid.</li>
+      <li>Menjelaskan prinsip Hukum Mendel II melalui persilangan dihibrid.</li>
+      <li>Menganalisis hasil persilangan menggunakan tabel Punnett.</li>
+      <li>Menginterpretasikan rasio genotipe dan fenotipe keturunan.</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <b>Tips belajar:</b> Jangan hanya menghafalkan rasio persilangan.
+    Pahami asal setiap gamet dan bagaimana alel bergabung kembali
+    saat terjadi pembuahan.
+  </div>
+</section>
+
+
+<!-- DASAR GENETIKA -->
+<section id="dasar" class="page">
+  <span class="tag">MATERI 01</span>
+  <h1>Dasar-Dasar Genetika</h1>
+  <p>
+    Sebelum mempelajari Hukum Mendel, kita perlu memahami bagaimana
+    informasi sifat diwariskan dari satu generasi ke generasi berikutnya.
+  </p>
+
+  <h2>A. Pengertian Pewarisan Sifat</h2>
+  <p>
+    Pewarisan sifat adalah proses penurunan karakteristik biologis
+    dari induk kepada keturunannya melalui materi genetik.
+    Sifat yang diwariskan dapat berupa karakteristik bentuk,
+    warna, ukuran, maupun karakter biologis lainnya.
+  </p>
+  <p>
+    Informasi pewarisan sifat tersimpan dalam DNA yang tersusun
+    menjadi kromosom. Bagian tertentu dari DNA disebut gen,
+    yaitu unit pewarisan yang membawa informasi untuk suatu karakter.
+  </p>
+
+  <h2>B. Sejarah Penemuan Hukum Mendel</h2>
+  <p>
+    <b>Gregor Johann Mendel</b> merupakan seorang ilmuwan yang dikenal
+    sebagai Bapak Genetika. Ia melakukan percobaan persilangan tanaman
+    kacang ercis (<i>Pisum sativum</i>) untuk mempelajari pola pewarisan sifat.
+  </p>
+  <p>
+    Tanaman kacang ercis dipilih karena mudah dibudidayakan,
+    memiliki sifat-sifat yang dapat dibedakan dengan jelas,
+    dapat melakukan penyerbukan sendiri, dan dapat disilangkan
+    secara terkontrol.
+  </p>
+
+  <div class="card">
+    <h3>Alasan Mendel menggunakan kacang ercis</h3>
+    <ul>
+      <li>Mempunyai karakter yang mudah diamati.</li>
+      <li>Masa generasi relatif singkat.</li>
+      <li>Menghasilkan banyak keturunan.</li>
+      <li>Dapat melakukan penyerbukan sendiri.</li>
+      <li>Penyerbukan silang dapat dikendalikan.</li>
+    </ul>
+  </div>
+
+  <h2>C. Tujuh Karakter yang Diamati Mendel</h2>
+  <table>
+    <tr>
+      <th>No.</th>
+      <th>Karakter</th>
+      <th>Variasi Sifat</th>
+    </tr>
+    <tr><td>1</td><td>Bentuk biji</td><td>Bulat dan keriput</td></tr>
+    <tr><td>2</td><td>Warna biji</td><td>Kuning dan hijau</td></tr>
+    <tr><td>3</td><td>Warna bunga</td><td>Ungu dan putih</td></tr>
+    <tr><td>4</td><td>Bentuk polong</td><td>Menggelembung dan berlekuk</td></tr>
+    <tr><td>5</td><td>Warna polong</td><td>Hijau dan kuning</td></tr>
+    <tr><td>6</td><td>Letak bunga</td><td>Aksial dan terminal</td></tr>
+    <tr><td>7</td><td>Tinggi batang</td><td>Tinggi dan pendek</td></tr>
+  </table>
+
+  <h2>D. Istilah Penting dalam Genetika</h2>
+
+  <div class="card">
+    <h3>1. Gen</h3>
+    <p>Bagian DNA yang membawa informasi genetik untuk suatu karakter.</p>
+
+    <h3>2. Alel</h3>
+    <p>
+      Bentuk alternatif dari suatu gen yang menempati posisi
+      tertentu pada kromosom homolog. Contohnya T dan t.
+    </p>
+
+    <h3>3. Dominan</h3>
+    <p>
+      Alel yang dapat menampilkan pengaruhnya pada fenotipe
+      individu heterozigot dalam kondisi dominansi penuh.
+    </p>
+
+    <h3>4. Resesif</h3>
+    <p>
+      Alel yang pengaruhnya tidak tampak pada fenotipe individu
+      heterozigot dalam kondisi dominansi penuh.
+    </p>
+
+    <h3>5. Genotipe</h3>
+    <p>
+      Susunan alel yang dimiliki individu, misalnya TT, Tt, atau tt.
+    </p>
+
+    <h3>6. Fenotipe</h3>
+    <p>
+      Karakter yang dapat diamati atau diukur, misalnya tanaman tinggi
+      atau pendek.
+    </p>
+
+    <h3>7. Homozigot</h3>
+    <p>
+      Kondisi ketika individu mempunyai dua alel yang sama,
+      misalnya TT (homozigot dominan) atau tt (homozigot resesif).
+    </p>
+
+    <h3>8. Heterozigot</h3>
+    <p>
+      Kondisi ketika individu mempunyai dua alel berbeda,
+      misalnya Tt.
+    </p>
+
+    <h3>9. Gamet</h3>
+    <p>
+      Sel kelamin yang membawa satu alel dari setiap pasangan
+      alel suatu gen.
+    </p>
+  </div>
+
+  <div class="warning">
+    <b>Perlu diingat!</b> Dominan tidak berarti sifat yang paling
+    banyak ditemukan, paling kuat, atau paling baik. Dominan
+    hanya menjelaskan pola ekspresi alel dalam kondisi tertentu.
+  </div>
+
+  <h2>E. Generasi dalam Persilangan</h2>
+  <div class="card">
+    <p><b>P</b> = Parental, yaitu generasi induk.</p>
+    <p><b>G</b> = Gamet, yaitu sel kelamin yang dibentuk induk.</p>
+    <p><b>F1</b> = Filial pertama, yaitu keturunan pertama.</p>
+    <p><b>F2</b> = Filial kedua, yaitu keturunan dari persilangan F1.</p>
+  </div>
+</section>
+
+
+<!-- MENDEL I -->
+<section id="mendel1" class="page">
+  <span class="tag">MATERI 02</span>
+  <h1>Hukum Mendel I</h1>
+  <p>
+    Hukum Mendel I dikenal sebagai hukum segregasi atau pemisahan
+    alel. Hukum ini menjelaskan bahwa pasangan alel akan berpisah
+    ketika individu membentuk gamet.
+  </p>
+
+  <h2>A. Prinsip Hukum Mendel I</h2>
+  <p>
+    Setiap individu diploid mempunyai dua alel untuk suatu gen.
+    Ketika pembentukan gamet berlangsung, kedua alel tersebut
+    berpisah sehingga setiap gamet hanya menerima satu alel.
+  </p>
+
+  <div class="note">
+    <b>Inti Hukum Mendel I:</b> Pasangan alel berpisah saat pembentukan
+    gamet, kemudian masing-masing gamet membawa satu alel.
+  </div>
+
+  <h2>B. Persilangan Monohibrid</h2>
+  <p>
+    Persilangan monohibrid merupakan persilangan yang mengamati
+    satu karakter beda antara dua induk. Contohnya adalah tinggi
+    batang tanaman kacang ercis.
+  </p>
+
+  <div class="card">
+    <h3>Contoh karakter tinggi tanaman</h3>
+    <p><b>T</b> = tinggi (dominan)</p>
+    <p><b>t</b> = pendek (resesif)</p>
+    <p>
+      Dalam contoh ini, tinggi batang dikendalikan oleh satu gen
+      dengan dua alel dan mengalami dominansi penuh.
+    </p>
+  </div>
+
+  <h2>C. Persilangan Parental (P)</h2>
+  <p>
+    Tanaman tinggi homozigot disilangkan dengan tanaman pendek homozigot.
+  </p>
+  <div class="formula">TT × tt</div>
+
+  <table>
+    <tr><th>Induk</th><th>Genotipe</th><th>Gamet</th></tr>
+    <tr><td>Tinggi</td><td>TT</td><td>T</td></tr>
+    <tr><td>Pendek</td><td>tt</td><td>t</td></tr>
+  </table>
+
+  <h2>D. Keturunan Pertama (F1)</h2>
+  <p>
+    Gamet T dari induk pertama bertemu dengan gamet t dari induk
+    kedua. Seluruh keturunan F1 mempunyai genotipe Tt.
+  </p>
+
+  <div class="formula">F1 = 100% Tt (tinggi)</div>
+
+  <h2>E. Persilangan Sesama F1</h2>
+  <p>
+    Selanjutnya, tanaman F1 disilangkan dengan sesama tanaman F1.
+  </p>
+  <div class="formula">Tt × Tt</div>
+
+  <p>Masing-masing induk menghasilkan dua macam gamet, yaitu T dan t.</p>
+
+  <table>
+    <tr>
+      <th>×</th><th>T</th><th>t</th>
+    </tr>
+    <tr><th>T</th><td>TT</td><td>Tt</td></tr>
+    <tr><th>t</th><td>Tt</td><td>tt</td></tr>
+  </table>
+
+  <h2>F. Hasil Persilangan F2</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Rasio genotipe</h3>
+      <div class="formula">1 : 2 : 1</div>
+      <p>1 TT : 2 Tt : 1 tt</p>
+    </div>
+    <div class="card">
+      <h3>Rasio fenotipe</h3>
+      <div class="formula">3 : 1</div>
+      <p>3 tinggi : 1 pendek</p>
+    </div>
+  </div>
+
+  <p>
+    Rasio genotipe menunjukkan perbandingan susunan alel,
+    sedangkan rasio fenotipe menunjukkan perbandingan karakter
+    yang tampak pada keturunan.
+  </p>
+
+  <h2>G. Kesimpulan Hukum Mendel I</h2>
+  <div class="note">
+    Pada persilangan monohibrid antara dua individu heterozigot
+    dengan dominansi penuh, keturunan F2 secara teoretis
+    mempunyai rasio genotipe 1:2:1 dan rasio fenotipe 3:1.
+  </div>
+</section>
+
+
+<!-- MENDEL II -->
+<section id="mendel2" class="page">
+  <span class="tag">MATERI 03</span>
+  <h1>Hukum Mendel II</h1>
+  <p>
+    Hukum Mendel II dikenal sebagai hukum asortasi bebas.
+    Hukum ini menjelaskan bahwa alel dari gen yang berbeda
+    dapat memisah dan bergabung secara bebas ketika gamet terbentuk.
+  </p>
+
+  <h2>A. Prinsip Hukum Mendel II</h2>
+  <p>
+    Pada pembentukan gamet, pasangan alel dari gen yang berbeda
+    dapat mengalami pengelompokan secara independen. Prinsip ini
+    berlaku untuk gen yang tidak terpaut, atau berada pada kromosom
+    berbeda maupun cukup berjauhan pada kromosom yang sama.
+  </p>
+
+  <div class="note">
+    <b>Inti Hukum Mendel II:</b> Pewarisan satu pasangan alel
+    tidak memengaruhi pengelompokan pasangan alel lainnya
+    apabila keduanya berasortasi secara bebas.
+  </div>
+
+  <h2>B. Persilangan Dihibrid</h2>
+  <p>
+    Persilangan dihibrid merupakan persilangan yang mengamati
+    dua karakter berbeda sekaligus. Contohnya bentuk dan warna
+    biji tanaman kacang ercis.
+  </p>
+
+  <div class="card">
+    <h3>Karakter yang diamati</h3>
+    <table>
+      <tr><th>Karakter</th><th>Dominan</th><th>Resesif</th></tr>
+      <tr><td>Bentuk biji</td><td>Bulat (B)</td><td>Keriput (b)</td></tr>
+      <tr><td>Warna biji</td><td>Kuning (K)</td><td>Hijau (k)</td></tr>
+    </table>
+    <p>
+      Dalam contoh ini, kedua gen diasumsikan mengalami dominansi
+      penuh dan berasortasi bebas.
+    </p>
+  </div>
+
+  <h2>C. Persilangan Parental (P)</h2>
+  <p>
+    Tanaman biji bulat kuning homozigot disilangkan dengan tanaman
+    biji keriput hijau homozigot.
+  </p>
+  <div class="formula">BBKK × bbkk</div>
+
+  <h2>D. Keturunan Pertama (F1)</h2>
+  <p>
+    Induk pertama menghasilkan gamet BK, sedangkan induk kedua
+    menghasilkan gamet bk.
+  </p>
+  <div class="formula">F1 = 100% BbKk</div>
+  <p>
+    Seluruh keturunan F1 memiliki fenotipe bulat kuning karena
+    alel B dan K bersifat dominan.
+  </p>
+
+  <h2>E. Pembentukan Gamet F1</h2>
+  <p>
+    Individu BbKk menghasilkan empat macam gamet karena setiap
+    gamet membawa satu alel dari masing-masing pasangan gen.
+  </p>
+  <div class="formula">BK, Bk, bK, bk</div>
+
+  <h2>F. Persilangan Sesama F1</h2>
+  <div class="formula">BbKk × BbKk</div>
+
+  <p>
+    Persilangan menghasilkan tabel Punnett dengan 16 kemungkinan
+    kombinasi keturunan.
+  </p>
+
+  <table>
+    <tr>
+      <th>×</th><th>BK</th><th>Bk</th><th>bK</th><th>bk</th>
+    </tr>
+    <tr><th>BK</th><td>BBKK</td><td>BBKk</td><td>BbKK</td><td>BbKk</td></tr>
+    <tr><th>Bk</th><td>BBKk</td><td>BBkk</td><td>BbKk</td><td>Bbkk</td></tr>
+    <tr><th>bK</th><td>BbKK</td><td>BbKk</td><td>bbKK</td><td>bbKk</td></tr>
+    <tr><th>bk</th><td>BbKk</td><td>Bbkk</td><td>bbKk</td><td>bbkk</td></tr>
+  </table>
+
+  <h2>G. Rasio Fenotipe F2</h2>
+  <table>
+    <tr><th>Fenotipe</th><th>Jumlah</th></tr>
+    <tr><td>Bulat kuning</td><td>9</td></tr>
+    <tr><td>Bulat hijau</td><td>3</td></tr>
+    <tr><td>Keriput kuning</td><td>3</td></tr>
+    <tr><td>Keriput hijau</td><td>1</td></tr>
+  </table>
+
+  <div class="formula">9 : 3 : 3 : 1</div>
+
+  <h2>H. Perbedaan Hukum Mendel I dan II</h2>
+  <table>
+    <tr><th>Aspek</th><th>Mendel I</th><th>Mendel II</th></tr>
+    <tr><td>Prinsip</td><td>Segregasi</td><td>Asortasi bebas</td></tr>
+    <tr><td>Persilangan</td><td>Monohibrid</td><td>Dihibrid</td></tr>
+    <tr><td>Karakter</td><td>Satu</td><td>Dua</td></tr>
+    <tr><td>Gamet F1</td><td>2 jenis</td><td>4 jenis</td></tr>
+    <tr><td>Rasio fenotipe F2</td><td>3:1</td><td>9:3:3:1</td></tr>
+  </table>
+
+  <div class="warning">
+    Rasio 9:3:3:1 merupakan rasio teoretis pada persilangan
+    dihibrid dengan dominansi penuh dan asortasi bebas.
+    Hasil pengamatan nyata dapat berbeda karena jumlah sampel
+    dan faktor biologis lainnya.
+  </div>
+</section>
+
+
+<!-- LABORATORIUM -->
+<section id="simulasi" class="page">
+  <span class="tag">PRAKTIK INTERAKTIF</span>
+  <h1>Laboratorium Persilangan</h1>
+  <p>
+    Pilih jenis persilangan dan tentukan genotipe induk.
+    Sistem akan membantu menampilkan kombinasi keturunannya.
+  </p>
+
+  <div class="card">
+    <label>Jenis persilangan</label>
+    <select id="jenis" onchange="ubahSimulasi()">
+      <option value="mono">Monohibrid</option>
+      <option value="di">Dihibrid</option>
+    </select>
+
+    <div id="inputMono">
+      <label>Genotipe induk pertama</label>
+      <select id="mono1">
+        <option>TT</option><option>Tt</option><option>tt</option>
+      </select>
+      <label>Genotipe induk kedua</label>
+      <select id="mono2">
+        <option>Tt</option><option>TT</option><option>tt</option>
+      </select>
+    </div>
+
+    <div id="inputDi" style="display:none">
+      <label>Genotipe induk pertama</label>
+      <select id="di1">
+        <option>BbKk</option><option>BBKK</option>
+        <option>BBkk</option><option>bbkk</option>
+        <option>Bbkk</option><option>bbKk</option>
+      </select>
+      <label>Genotipe induk kedua</label>
+      <select id="di2">
+        <option>BbKk</option><option>bbkk</option>
+        <option>BBKK</option><option>Bbkk</option>
+        <option>bbKk</option>
+      </select>
+    </div>
+
+    <br>
+    <button class="action" onclick="jalankanSimulasi()">Jalankan Persilangan</button>
+    <div id="hasilSimulasi" class="result">
+      Hasil persilangan akan muncul di sini.
+    </div>
+  </div>
+</section>
+
+
+<!-- KUIS -->
+<section id="kuis" class="page">
+  <span class="tag">EVALUASI PEMBELAJARAN</span>
+  <h1>Kuis MendelLab</h1>
+  <p>Jawablah 15 pertanyaan berikut untuk menguji pemahamanmu.</p>
+
+  <div class="progress"><div id="progressBar"></div></div>
+  <div id="quizArea"></div>
+
+  <button class="action" onclick="periksaKuis()">Periksa Jawaban</button>
+  <button class="action secondary" onclick="ulangKuis()">Ulangi Kuis</button>
+  <div id="hasilKuis" class="result" style="display:none"></div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  MendelLab | Media Pembelajaran IPA - Materi Hukum Mendel
+</footer>
+
+
+<script>
+// NAVIGASI
+function showPage(id,btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+
+  window.scrollTo(0,0);
+}
+
+
+// SIMULASI
+function ubahSimulasi() {
+  let jenis = document.getElementById('jenis').value;
+  document.getElementById('inputMono').style.display =
+    jenis === 'mono' ? 'block' : 'none';
+  document.getElementById('inputDi').style.display =
+    jenis === 'di' ? 'block' : 'none';
+}
+
+function gametMono(gen) {
+  return [...new Set(gen.split(''))];
+}
+
+function gametDi(gen) {
+  let a = gen.substring(0,2);
+  let b = gen.substring(2,4);
+  let hasil = [];
+
+  for(let x of new Set(a.split(''))) {
+    for(let y of new Set(b.split(''))) {
+      hasil.push(x+y);
+    }
+  }
+  return hasil;
+}
+
+function susunGen(a,b) {
+  let huruf = [a,b];
+  huruf.sort((x,y)=>{
+    if(x.toUpperCase()===y.toUpperCase()) {
+      return x===x.toUpperCase() ? -1 : 1;
+    }
+    return x.toUpperCase().localeCompare(y.toUpperCase());
+  });
+  return huruf.join('');
+}
+
+function fenotipeMono(g) {
+  return g.includes('T') ? 'Tinggi' : 'Pendek';
+}
+
+function fenotipeDi(g) {
+  let bentuk = g.substring(0,2).includes('B') ? 'Bulat' : 'Keriput';
+  let warna = g.substring(2,4).includes('K') ? 'Kuning' : 'Hijau';
+  return bentuk + ' ' + warna;
+}
+
+function jalankanSimulasi() {
+  let jenis = document.getElementById('jenis').value;
+  let html = '';
+  let hasil = [];
+
+  if(jenis === 'mono') {
+    let p1 = document.getElementById('mono1').value;
+    let p2 = document.getElementById('mono2').value;
+
+    let g1 = gametMono(p1);
+    let g2 = gametMono(p2);
+
+    html += '<h3>Persilangan '+p1+' × '+p2+'</h3>';
+    html += '<table><tr><th>×</th>';
+
+    g2.forEach(x=>html+='<th>'+x+'</th>');
+    html += '</tr>';
+
+    g1.forEach(x=>{
+      html += '<tr><th>'+x+'</th>';
+      g2.forEach(y=>{
+        let gen = susunGen(x,y);
+        hasil.push(gen);
+        html += '<td>'+gen+'</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</table>';
+
+    let jumlah = {};
+    hasil.forEach(x=>jumlah[x]=(jumlah[x]||0)+1);
+
+    let fen = {};
+    hasil.forEach(x=>{
+      let f=fenotipeMono(x);
+      fen[f]=(fen[f]||0)+1;
+    });
+
+    html += '<h3>Hasil genotipe</h3>';
+    html += Object.entries(jumlah).map(x=>x[0]+': '+x[1]).join(' | ');
+    html += '<h3>Hasil fenotipe</h3>';
+    html += Object.entries(fen).map(x=>x[0]+': '+x[1]).join(' | ');
+  }
+
+  else {
+    let p1 = document.getElementById('di1').value;
+    let p2 = document.getElementById('di2').value;
+
+    let g1 = gametDi(p1);
+    let g2 = gametDi(p2);
+
+    html += '<h3>Persilangan '+p1+' × '+p2+'</h3>';
+    html += '<table><tr><th>×</th>';
+
+    g2.forEach(x=>html+='<th>'+x+'</th>');
+    html += '</tr>';
+
+    g1.forEach(x=>{
+      html += '<tr><th>'+x+'</th>';
+      g2.forEach(y=>{
+        let gen = susunGen(x[0],y[0])+susunGen(x[1],y[1]);
+        hasil.push(gen);
+        html += '<td>'+gen+'</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</table>';
+
+    let fen = {};
+    hasil.forEach(x=>{
+      let f=fenotipeDi(x);
+      fen[f]=(fen[f]||0)+1;
+    });
+
+    html += '<h3>Jumlah setiap fenotipe</h3>';
+    html += Object.entries(fen).map(x=>x[0]+': '+x[1]).join('<br>');
+  }
+
+  html += '<p><b>Total kombinasi keturunan: '+hasil.length+'</b></p>';
+  html += '<p>Hasil ini menunjukkan kemungkinan kombinasi genotipe berdasarkan gamet kedua induk.</p>';
+
+  document.getElementById('hasilSimulasi').innerHTML=html;
+}
+
+
+// KUIS 15 SOAL
+const questions = [
+{
+ q:'Siapakah ilmuwan yang dikenal sebagai Bapak Genetika?',
+ o:['Charles Darwin','Gregor Mendel','Louis Pasteur','Robert Hooke'],
+ a:1,
+ e:'Gregor Mendel dikenal sebagai Bapak Genetika karena penelitiannya tentang pola pewarisan sifat.'
+},
+{
+ q:'Tanaman yang digunakan Mendel dalam percobaan pewarisan sifat adalah ...',
+ o:['Jagung','Padi','Kacang ercis','Kedelai'],
+ a:2,
+ e:'Mendel menggunakan tanaman kacang ercis (Pisum sativum).'
+},
+{
+ q:'Unit pewarisan sifat yang membawa informasi genetik disebut ...',
+ o:['Jaringan','Gen','Organ','Sitoplasma'],
+ a:1,
+ e:'Gen merupakan bagian DNA yang membawa informasi genetik.'
+},
+{
+ q:'Susunan alel yang dimiliki individu disebut ...',
+ o:['Fenotipe','Ekosistem','Genotipe','Adaptasi'],
+ a:2,
+ e:'Genotipe merupakan susunan alel suatu individu.'
+},
+{
+ q:'Individu dengan genotipe Tt disebut ...',
+ o:['Homozigot dominan','Homozigot resesif','Heterozigot','Resesif murni'],
+ a:2,
+ e:'Tt memiliki dua alel yang berbeda sehingga disebut heterozigot.'
+},
+{
+ q:'Hukum Mendel I dikenal sebagai hukum ...',
+ o:['Asortasi bebas','Segregasi','Dominansi tidak sempurna','Mutasi'],
+ a:1,
+ e:'Hukum Mendel I menjelaskan pemisahan pasangan alel saat pembentukan gamet.'
+},
+{
+ q:'Persilangan yang mengamati satu karakter berbeda disebut ...',
+ o:['Dihibrid','Trihibrid','Monohibrid','Polihibrid'],
+ a:2,
+ e:'Monohibrid mengamati satu karakter beda.'
+},
+{
+ q:'Jika tanaman TT disilangkan dengan tt, genotipe seluruh F1 adalah ...',
+ o:['TT','Tt','tt','T dan t'],
+ a:1,
+ e:'Induk TT menghasilkan gamet T dan induk tt menghasilkan gamet t, sehingga seluruh F1 Tt.'
+},
+{
+ q:'Persilangan Tt × Tt menghasilkan rasio genotipe ...',
+ o:['3:1','1:2:1','9:3:3:1','1:1'],
+ a:1,
+ e:'Kombinasi TT, Tt, Tt, dan tt menghasilkan rasio 1:2:1.'
+},
+{
+ q:'Pada persilangan Tt × Tt dengan dominansi penuh, rasio fenotipe adalah ...',
+ o:['1:1','1:2:1','3:1','9:3:3:1'],
+ a:2,
+ e:'Tiga keturunan berfenotipe tinggi dan satu pendek, sehingga rasionya 3:1.'
+},
+{
+ q:'Hukum Mendel II dikenal sebagai hukum ...',
+ o:['Segregasi','Asortasi bebas','Rekombinasi buatan','Dominansi penuh'],
+ a:1,
+ e:'Hukum Mendel II menjelaskan asortasi bebas alel dari gen yang berbeda.'
+},
+{
+ q:'Persilangan yang mengamati dua karakter berbeda disebut ...',
+ o:['Monohibrid','Dihibrid','Kloning','Hibridisasi tunggal'],
+ a:1,
+ e:'Dihibrid merupakan persilangan yang mengamati dua karakter sekaligus.'
+},
+{
+ q:'Individu BbKk dapat menghasilkan berapa macam gamet jika kedua gen berasortasi bebas?',
+ o:['1','2','3','4'],
+ a:3,
+ e:'Empat macam gametnya adalah BK, Bk, bK, dan bk.'
+},
+{
+ q:'Pada persilangan BbKk × BbKk dengan dominansi penuh dan asortasi bebas, rasio fenotipe F2 adalah ...',
+ o:['3:1','1:2:1','9:3:3:1','1:1:1:1'],
+ a:2,
+ e:'Persilangan dihibrid tersebut menghasilkan rasio fenotipe teoretis 9:3:3:1.'
+},
+{
+ q:'Apa perbedaan utama Hukum Mendel I dan Hukum Mendel II?',
+ o:[
+  'Mendel I membahas satu karakter, Mendel II dua karakter',
+  'Mendel I membahas mutasi, Mendel II adaptasi',
+  'Mendel I terjadi pada tumbuhan, Mendel II pada hewan',
+  'Keduanya menjelaskan hal yang sama'
+ ],
+ a:0,
+ e:'Mendel I berfokus pada segregasi alel, sedangkan Mendel II membahas asortasi bebas pasangan alel dari gen berbeda.'
+}
+];
+
+function tampilkanKuis() {
+  let area=document.getElementById('quizArea');
+  area.innerHTML='';
+
+  questions.forEach((q,i)=>{
+    let div=document.createElement('div');
+    div.className='quiz-question';
+    div.innerHTML=`
+      <b>${i+1}. ${q.q}</b>
+      ${q.o.map((x,j)=>`
+        <label class="option">
+          <input type="radio" name="q${i}" value="${j}">
+          ${String.fromCharCode(65+j)}. ${x}
+        </label>
+      `).join('')}
+      <div id="feedback${i}" class="feedback"></div>
+    `;
+    area.appendChild(div);
+  });
+
+  document.getElementById('hasilKuis').style.display='none';
+  document.getElementById('progressBar').style.width='0%';
+}
+
+function periksaKuis() {
+  let benar=0;
+  let terisi=0;
+
+  questions.forEach((q,i)=>{
+    let pilih=document.querySelector('input[name="q'+i+'"]:checked');
+    let feedback=document.getElementById('feedback'+i);
+
+    if(pilih) {
+      terisi++;
+      if(Number(pilih.value)===q.a) {
+        benar++;
+        feedback.style.color='#285b48';
+        feedback.innerHTML='✓ Tepat! '+q.e;
+      } else {
+        feedback.style.color='#a04a3e';
+        feedback.innerHTML='Belum tepat. '+q.e;
+      }
+    } else {
+      feedback.style.color='#a04a3e';
+      feedback.innerHTML='Belum dijawab. '+q.e;
+    }
+  });
+
+  let nilai=Math.round(benar/questions.length*100);
+  let hasil=document.getElementById('hasilKuis');
+
+  hasil.style.display='block';
+  hasil.innerHTML=`
+    <h2>Hasil Evaluasi</h2>
+    <div class="number">${nilai}</div>
+    <p>Nilai kamu: <b>${nilai}</b></p>
+    <p>Jawaban benar: ${benar} dari ${questions.length} soal.</p>
+    <p>Soal terjawab: ${terisi} dari ${questions.length} soal.</p>
+    <p>${nilai>=80?'Bagus! Kamu sudah memahami sebagian besar materi.':
+    nilai>=60?'Terus berlatih agar pemahamanmu semakin baik.':
+    'Yuk, pelajari kembali materi dan coba lagi.'}</p>
+  `;
+
+  document.getElementById('progressBar').style.width=nilai+'%';
+  hasil.scrollIntoView({behavior:'smooth'});
+}
+
+function ulangKuis() {
+  tampilkanKuis();
+  window.scrollTo(0,0);
+}
+
+tampilkanKuis();
+</script>
+
+</body>
+</html>
